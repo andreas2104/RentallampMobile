@@ -1,0 +1,11 @@
+# config/services.yaml
+services:
+    # ... garde ce qui existe déjà ici ...
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    # AJOUTE CECI ICI :
+    App\State\UserPasswordHasher:
+        bind:
+            $persistProcessor: "@api_platform.doctrine.orm.state.persist_processor"
